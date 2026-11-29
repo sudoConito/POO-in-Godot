@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cdm3rxubd3uvl"]
+
+[ext_resource type="Script" uid="uid://cl2fsp36qv43l" path="res://Prueba2/enemigo.gd" id="1_dpq3k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dvskb"]
+size = Vector2(42, 98)
+
+[sub_resource type="QuadMesh" id="QuadMesh_c6wpt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c6wpt"]
+size = Vector2(48, 104)
+
+[node name="enemigo" type="CharacterBody2D" unique_id=1647897642]
+script = ExtResource("1_dpq3k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=664395640]
+shape = SubResource("RectangleShape2D_dvskb")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="CollisionShape2D" unique_id=1255501224]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(42, 98)
+mesh = SubResource("QuadMesh_c6wpt")
+
+[node name="area_Danio" type="Area2D" parent="." unique_id=2003939532]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="area_Danio" unique_id=1828834141]
+shape = SubResource("RectangleShape2D_c6wpt")
+
+[connection signal="body_entered" from="area_Danio" to="." method="_on_area_2d_body_entered"]

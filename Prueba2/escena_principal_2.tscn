@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://ct1s581cbq2mx"]
+
+[ext_resource type="PackedScene" uid="uid://biw1hehvqye0g" path="res://Prueba2/jugador.tscn" id="1_7lf08"]
+[ext_resource type="PackedScene" uid="uid://cdm3rxubd3uvl" path="res://Prueba2/enemigo.tscn" id="2_ku5df"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c6wpt"]
+size = Vector2(1152, 20)
+
+[sub_resource type="QuadMesh" id="QuadMesh_dvskb"]
+
+[node name="EscenaPrincipal2" type="Node2D" unique_id=529436506]
+
+[node name="jugador" parent="." unique_id=50055652 groups=["jugador"] instance=ExtResource("1_7lf08")]
+position = Vector2(311, 478)
+
+[node name="piso" type="StaticBody2D" parent="." unique_id=1989201119]
+position = Vector2(576, 597.8)
+scale = Vector2(1, 5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="piso" unique_id=1418394694]
+shape = SubResource("RectangleShape2D_c6wpt")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="piso/CollisionShape2D" unique_id=1601034826]
+scale = Vector2(1152, 20.000061)
+mesh = SubResource("QuadMesh_dvskb")
+
+[node name="enemigo" parent="." unique_id=1647897642 groups=["enemigo"] instance=ExtResource("2_ku5df")]
+position = Vector2(730, 479)

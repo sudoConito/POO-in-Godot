@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://d03irkb1lg5va"]
+
+[ext_resource type="Script" uid="uid://c4xvan3o2b86i" path="res://Prueba1/jugador.gd" id="1_eny2n"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dvskb"]
+radius = 15.0
+height = 70.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_c6wpt"]
+
+[sub_resource type="Animation" id="Animation_16k11"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("espada:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("espada:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("espada:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("espada/CollisionShape2D:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_omvyu"]
+resource_name = "atacando"
+length = 0.26666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("espada:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(30, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("espada:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(7.479998, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("espada:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.2, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("espada/CollisionShape2D:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.2, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8o684"]
+_data = {
+&"RESET": SubResource("Animation_16k11"),
+&"atacando": SubResource("Animation_omvyu")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dvskb"]
+size = Vector2(8, 8)
+
+[sub_resource type="QuadMesh" id="QuadMesh_c6wpt"]
+
+[node name="jugador" type="CharacterBody2D" unique_id=14420950 groups=["jugador"]]
+collision_mask = 6
+script = ExtResource("1_eny2n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1130530163]
+modulate = Color(0, 0, 0, 1)
+shape = SubResource("CapsuleShape2D_dvskb")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="CollisionShape2D" unique_id=107948448]
+position = Vector2(0, 7.867813e-06)
+scale = Vector2(30, 35)
+mesh = SubResource("CapsuleMesh_c6wpt")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1413561958]
+libraries/ = SubResource("AnimationLibrary_8o684")
+
+[node name="espada" type="Area2D" parent="." unique_id=447196290]
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="espada" unique_id=268355441]
+shape = SubResource("RectangleShape2D_dvskb")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="espada/CollisionShape2D" unique_id=1080779776]
+scale = Vector2(8, 8)
+mesh = SubResource("QuadMesh_c6wpt")
+
+[connection signal="body_entered" from="espada" to="." method="_on_espada_body_entered"]

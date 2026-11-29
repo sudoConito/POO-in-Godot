@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://0ejy18q38phj"]
+
+[ext_resource type="PackedScene" uid="uid://dg8bxv5gkp1da" path="res://Prueba1/enemigo.tscn" id="1_lgngo"]
+[ext_resource type="PackedScene" uid="uid://d03irkb1lg5va" path="res://Prueba1/jugador.tscn" id="2_fw4w5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dvskb"]
+size = Vector2(1700, 20)
+
+[sub_resource type="QuadMesh" id="QuadMesh_c6wpt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c6wpt"]
+size = Vector2(38, 106)
+
+[node name="EscenaPrincipal1" type="Node2D" unique_id=1888454133]
+
+[node name="piso" type="StaticBody2D" parent="." unique_id=24647195]
+position = Vector2(599, 605)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="piso" unique_id=949848692]
+shape = SubResource("RectangleShape2D_dvskb")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="piso/CollisionShape2D" unique_id=1001630112]
+scale = Vector2(1699.9998, 19.999998)
+mesh = SubResource("QuadMesh_c6wpt")
+
+[node name="enemigo" parent="." unique_id=565794291 instance=ExtResource("1_lgngo")]
+position = Vector2(853, 491)
+collision_mask = 13
+
+[node name="jugador" parent="." unique_id=14420950 instance=ExtResource("2_fw4w5")]
+position = Vector2(434, 484)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=861403508]
+position = Vector2(599, 375)
+
+[node name="paredIzq" type="StaticBody2D" parent="." unique_id=1122727380]
+position = Vector2(693, 531)
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="paredIzq" unique_id=1729631597]
+position = Vector2(-2, 8)
+shape = SubResource("RectangleShape2D_c6wpt")
+
+[node name="paredDer" type="StaticBody2D" parent="." unique_id=524445845]
+position = Vector2(1134, 531)
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="paredDer" unique_id=1494057194]
+position = Vector2(-2, 8)
+shape = SubResource("RectangleShape2D_c6wpt")

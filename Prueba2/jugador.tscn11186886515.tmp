@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://biw1hehvqye0g"]
+
+[ext_resource type="Script" uid="uid://du300il6hjfgv" path="res://Prueba2/jugador.gd" id="1_8h3ug"]
+[ext_resource type="PackedScene" uid="uid://b4v1r1nl7deei" path="res://Prueba2/bala.tscn" id="2_82gkw"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dvskb"]
+radius = 14.0
+height = 64.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_c6wpt"]
+
+[node name="jugador" type="CharacterBody2D" unique_id=50055652]
+script = ExtResource("1_8h3ug")
+bala = ExtResource("2_82gkw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1750593859]
+shape = SubResource("CapsuleShape2D_dvskb")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="CollisionShape2D" unique_id=1191007356]
+position = Vector2(0, 3.8146973e-06)
+scale = Vector2(28, 32.000004)
+mesh = SubResource("CapsuleMesh_c6wpt")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=781805626]
+position = Vector2(25, -10)
+
+[node name="Timer" type="Timer" parent="." unique_id=731563293]
+wait_time = 0.12
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dg8bxv5gkp1da"]
+
+[ext_resource type="Script" uid="uid://d4nph4c5cc804" path="res://Prueba1/enemigo.gd" id="1_becj5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dvskb"]
+size = Vector2(30, 66)
+
+[sub_resource type="QuadMesh" id="QuadMesh_c6wpt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c6wpt"]
+size = Vector2(38, 68)
+
+[node name="enemigo" type="CharacterBody2D" unique_id=565794291 groups=["enemigo"]]
+modulate = Color(1, 0, 0, 1)
+collision_layer = 2
+collision_mask = 12
+script = ExtResource("1_becj5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=849761177]
+shape = SubResource("RectangleShape2D_dvskb")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="CollisionShape2D" unique_id=1165516661]
+scale = Vector2(30, 66)
+mesh = SubResource("QuadMesh_c6wpt")
+
+[node name="detector" type="RayCast2D" parent="." unique_id=18397735]
+target_position = Vector2(50, 0)
+collision_mask = 8
+
+[node name="Area2D" type="Area2D" parent="." unique_id=955295427]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2141275461]
+shape = SubResource("RectangleShape2D_c6wpt")
+
+[node name="Timer" type="Timer" parent="." unique_id=1669347425]
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

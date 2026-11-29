@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b4v1r1nl7deei"]
+
+[ext_resource type="Script" uid="uid://bs1b1yyfjfbo8" path="res://Prueba2/bala.gd" id="1_4vfis"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dvskb"]
+radius = 9.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_c6wpt"]
+
+[node name="bala" type="Area2D" unique_id=1058828441]
+script = ExtResource("1_4vfis")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=987548297]
+shape = SubResource("CircleShape2D_dvskb")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="CollisionShape2D" unique_id=805305032]
+position = Vector2(0, 4.9173823e-06)
+scale = Vector2(18.02041, 17.999996)
+mesh = SubResource("SphereMesh_c6wpt")
+
+[node name="Timer" type="Timer" parent="." unique_id=208394671]
+wait_time = 1.5
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
